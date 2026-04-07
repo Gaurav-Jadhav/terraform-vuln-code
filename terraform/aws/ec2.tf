@@ -227,6 +227,16 @@ resource "aws_route" "public_internet_gateway" {
   }
 }
 
+resource "aws_security_group" "bad_sg" {
+  name = "bad_sg"
+
+  ingress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]  # open access (insecure)
+  }
+}
 
 resource "aws_network_interface" "web-eni" {
   subnet_id   = aws_subnet.web_subnet.id
@@ -306,3 +316,4 @@ output "public_subnet2" {
   description = "The ID of the Public subnet"
   value       = aws_subnet.web_subnet2.id
 }
+
